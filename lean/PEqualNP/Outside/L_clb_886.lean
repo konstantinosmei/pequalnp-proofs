@@ -7,6 +7,8 @@ A bounded-filling circuit using a family of hashes into the ambiguous-slot budge
 Two scans share the parity offers of all other entries in each bucket.
 -/
 
+namespace PEqualNP.Outside.L_clb_886
+
 namespace FillingHash
 
 variable {A H : Type*}
@@ -994,7 +996,9 @@ theorem test_mono {m : ℕ} (D : Circuit) (hm : MetaComplexity.Monotone2 D)
 
 end FillingParity
 
-open PEqualNP CircuitLowerBounds in
+end PEqualNP.Outside.L_clb_886
+
+open PEqualNP CircuitLowerBounds PEqualNP.Outside.L_clb_886 in
 theorem PEqualNP.Outside.L_clb_886 :
     ∀ (m k S : ℕ) (g : (Fin m → Bool) → Bool) (D : PEqualNP.CircuitLowerBounds.Circuit),
       1 ≤ k →
