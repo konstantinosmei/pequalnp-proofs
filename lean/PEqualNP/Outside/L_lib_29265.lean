@@ -1,6 +1,6 @@
 import PEqualNP.Defs
 
-namespace PEqualNP.Outside.WalkCompletion29265
+namespace PEqualNP.Outside.L_lib_29265
 
 abbrev Graph := List (List ℕ)
 
@@ -715,7 +715,7 @@ set_option maxRecDepth 8192 in
 set_option maxHeartbeats 6000000 in
 theorem verified : check certificate 14 base root = true := by decide +kernel
 
-end PEqualNP.Outside.WalkCompletion29265
+end PEqualNP.Outside.L_lib_29265
 
 theorem PEqualNP.Outside.L_lib_29265 :
     let N : List (List ℕ) := [[11, 12], [13, 14], [3, 15], [4, 5], [5, 6], [6, 16], [7, 8],
@@ -728,6 +728,6 @@ theorem PEqualNP.Outside.L_lib_29265 :
         (∀ i : ℕ, (p (i + 1) ∈ M.getD (p i) [] ∧ q (i + 1) ∈ M.getD (q i) [])) ∧
         (∀ i j : ℕ, p i ≠ q j) := by
   intro N M _ hypotheses
-  exact WalkCompletion29265.sound WalkCompletion29265.certificate
+  exact L_lib_29265.sound L_lib_29265.certificate
     (fun v hv => (hypotheses v hv).2) rfl
-    (fun v hv => (hypotheses v hv).1) WalkCompletion29265.verified
+    (fun v hv => (hypotheses v hv).1) L_lib_29265.verified
